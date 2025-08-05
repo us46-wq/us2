@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Private Love Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    var password = prompt("Enter password to view:");
+    if (password !== "234746") {
+      document.write("❌ Access Denied.");
+      throw new Error("Blocked");
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Times New Roman', cursive;
+      background: #f8c0c0; /* A softer, rose-pink background */
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="2" fill="%23f6a6a6" /></svg>'); /* Subtle polka dot pattern */
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 2.5em; /* Slightly larger font size */
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle text shadow for depth */
+      position: relative;
+    }
+    .heart {
+      animation: beat 1s infinite, color-change 5s infinite;
+      transition: transform 0.3s ease-in-out;
+    }
+    .heart:hover {
+        transform: scale(1.3);
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    @keyframes color-change {
+      0% { color: #e91e63; } /* Deep pink */
+      25% { color: #ffeb3b; } /* Yellow */
+      50% { color: #8bc34a; } /* Light green */
+      75% { color: #2196f3; } /* Blue */
+      100% { color: #e91e63; } /* Back to deep pink */
+    }
+    .play-button-container {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .play-button {
+        padding: 12px 24px;
+        font-size: 1.2em;
+        cursor: pointer;
+        background: linear-gradient(45deg, #e91e63, #ff5722);
+        border: none;
+        border-radius: 50px; /* Pill-shaped button */
+        color: white;
+        font-family: 'Times New Roman', cursive;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .play-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  Avani &nbsp; <span class="heart">❤️</span> &nbsp; Ashish
+
+  <audio id="myAudio" src="background_song.mp3" loop></audio>
+
+  <div class="play-button-container">
+    <button id="play-button" class="play-button">Play Our Song</button>
+  </div>
+
+  <script>
+    var audio = document.getElementById('myAudio');
+    var playButton = document.getElementById('play-button');
+
+    // This script runs only after a correct password entry,
+    // making autoplay more reliable.
+    if (password === "234746") {
+      playButton.onclick = function() {
+        audio.play();
+        playButton.style.display = 'none'; // Hide the button once clicked
+      };
+    }
+  </script>
+
+</body>
+</html>
